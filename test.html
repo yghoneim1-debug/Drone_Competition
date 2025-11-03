@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Innovation Drone Teams</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    background: black;
+    overflow-x: hidden;
+    font-family: 'Roboto', sans-serif;
+    color: white;
+  }
+
+  /* Stars */
+  .star {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: white;
+    border-radius: 50%;
+    animation: twinkle 2s infinite alternate;
+  }
+
+  @keyframes twinkle {
+    from { opacity: 0.2; }
+    to { opacity: 1; }
+  }
+
+  /* Welcome Screen */
+  #welcome {
+    position: fixed;
+    top:0; left:0; width:100%; height:100%;
+    background: rgba(0,0,0,0.9);
+    color: white;
+    display:flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 32px;
+    z-index: 100;
+    transition: opacity 1s ease-in-out;
+    text-align: center;
+  }
+
+  #welcome button {
+    margin-top: 20px;
+    padding: 12px 25px;
+    font-size: 18px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    background: #fff;
+    color: #0288d1;
+    font-weight: bold;
+    transition: transform 0.3s;
+  }
+
+  #welcome button:hover { transform: scale(1.1); }
+
+  /* Leaders Section */
+  #leaders {
+    display: flex;
+    justify-content: center;
+    margin: 40px 0 20px;
+    gap: 60px;
+    opacity: 0;
+    transition: opacity 1s ease-in-out;
+  }
+
+  .leader-card {
+    width: 180px;
+    border-radius: 20px;
+    display:flex;
+    flex-direction: column;
+    align-items:center;
+    justify-content:center;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 20px;
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s;
+    padding: 15px;
+    text-align:center;
+  }
+
+  .leader-card:hover { transform: scale(1.1); box-shadow: 0 10px 25px rgba(255,255,255,0.4); }
+
+  .yusuf { background: #0288d1; }
+  .fares { background: #d32f2f; }
+
+  .deputy {
+    font-family: 'Roboto', sans-serif;
+    font-size: 16px;
+    margin-top: 8px;
+    color: #FFD700;
+  }
+
+  /* VS Banner */
+  #vs-banner {
+    text-align: center;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 48px;
+    margin: 30px 0;
+    animation: glow 2s infinite alternate;
+  }
+
+  .yusuf-text { color: #0288d1; text-shadow: 2px 2px 5px #000; animation: bounceYusuf 1.5s infinite alternate; }
+  .fares-text { color: #d32f2f; text-shadow: 2px 2px 5px #000; animation: bounceFares 1.5s infinite alternate; }
+  .vs-text { color: #FFD700; font-weight: bold; margin: 0 20px; animation: pulseVS 1s infinite alternate; }
+
+  @keyframes glow { 0% { text-shadow: 0 0 5px #FFD700, 0 0 10px #FFD700; } 100% { text-shadow: 0 0 20px #FFD700, 0 0 40px #FFD700; } }
+  @keyframes bounceYusuf { 0% { transform: translateY(0); } 100% { transform: translateY(-10px); } }
+  @keyframes bounceFares { 0% { transform: translateY(0); } 100% { transform: translateY(-10px); } }
+  @keyframes pulseVS { 0% { transform: scale(1); } 100% { transform: scale(1.2); } }
+
+  /* Team Cards */
+  #teams { display: flex; justify-content: center; gap: 40px; margin: 20px; opacity: 0; transition: opacity 1s ease-in-out; flex-wrap: wrap; }
+  .team-column { flex: 1; max-width: 500px; }
+  .team-column h3 { text-align: center; font-family: 'Orbitron', sans-serif; margin-bottom: 15px; }
+
+  .member-card {
+    background: #87CEFA;
+    border-radius: 15px;
+    margin: 10px;
+    padding: 15px 20px;
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s;
+    position: relative;
+    font-weight: 500;
+    font-size: 16px;
+  }
+
+  .team-fares .member-card { background: #d32f2f; }
+  .member-card:hover { transform: translateY(-10px) scale(1.02); box-shadow: 0 15px 25px rgba(255,255,255,0.4); }
+
+  /* Tooltip / Comment */
+  .comment-box {
+    position: absolute;
+    left: 105%;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0,0,0,0.8);
+    color: white;
+    padding: 10px 12px;
+    border-radius: 12px;
+    display: none;
+    font-size: 14px;
+    white-space: nowrap;
+    z-index: 10;
+  }
+</style>
+</head>
+<body>
+
+<!-- Stars -->
+<script>
+  const numStars = 150;
+  for (let i = 0; i < numStars; i++) {
+    let star = document.createElement('div');
+    star.classList.add('star');
+    star.style.top = Math.random() * window.innerHeight + 'px';
+    star.style.left = Math.random() * window.innerWidth + 'px';
+    star.style.width = star.style.height = Math.random() * 2 + 1 + 'px';
+    star.style.animationDuration = (Math.random() * 2 + 1) + 's';
+    document.body.appendChild(star);
+  }
+</script>
+
+<!-- Welcome Screen -->
+<div id="welcome">
+  <div>Welcome to The Innovation Drone Teams!</div>
+  <div style="font-size:20px; margin-top:10px;">Where you find your team</div>
+  <button onclick="enterTeams()">Enter</button>
+</div>
+
+<!-- Leaders Section -->
+<div id="leaders">
+  <div class="leader-card yusuf" onclick="scrollToTeam('yusuf')">
+    Yusuf
+    <div class="deputy">Deputy: Youssef Mohamed</div>
+  </div>
+  <div class="leader-card fares" onclick="scrollToTeam('fares')">
+    Fares
+    <div class="deputy">Deputy: Mazen Mustafa</div>
+  </div>
+</div>
+
+<!-- VS Banner -->
+<div id="vs-banner">
+  <span class="yusuf-text">Yusuf</span> <span class="vs-text">VS</span> <span class="fares-text">Fares</span>
+</div>
+
+<!-- Teams Section -->
+<div id="teams">
+  <!-- Team Yusuf -->
+<div class="team-column team-yusuf" id="yusuf">
+  <h3>Team Yusuf</h3>
+  <div class="member-card" onclick="showComment(this, 'Jameel is a high-flyer!')">1. Jameel - 10 BB<div class="comment-box"></div></div>
+  <div class="member-card" onclick="showComment(this, 'Hamza shines bright!')">2. Hamza Ahmad - 10 BB<div class="comment-box"></div></div>
+  <div class="member-card" onclick="showComment(this, 'Mohanad zooms ahead!')">3. Mohanad Haitham - 10 BB<div class="comment-box"></div></div>
+  <div class="member-card" onclick="showComment(this, 'Hanin brings bright ideas!')">4. Hanin - 5 BA<div class="comment-box"></div></div>
+  <div class="member-card" onclick="showComment(this, 'Riham paints the sky!')">5. Riham Habbat - 7 GA<div class="comment-box"></div></div>
+  <div class="member-card" onclick="showComment(this, 'Ahmed Mohammed hits every target!')">6. Ahmed Mohammed - 10 BA<div class="comment-box"></div></div>
+  <div class="member-card" onclick="showComment(this, 'Amr speeds through obstacles!')">7. Amr Shahin - 5 BB<div class="comment-box"></div></div>
+  <div class="member-card" onclick="showComment(this, 'Rasheed lights up the mission!')">8. Rasheed Ahmad - 6 BA<div class="comment-box"></div></div>
+  <div class="member-card" onclick="showComment(this, 'Abdelaziz soars above all!')">9. Abdelaziz Saif - 5 BA<div class="comment-box"></div></div>
+  <div class="member-card" onclick="showComment(this, 'Namar lights the way!')">10. Namar - 5 BA<div class="comment-box"></div></div>
+  <div class="member-card" onclick="showComment(this, 'Saif Sameh takes off with style!')">11. Saif Sameh - 5 BA<div class="comment-box"></div></div>
+  <div class="member-card" onclick="showComment(this, 'Mostafa bursts with energy!')">12. Mostafa Sameh - 5 BA<div class="comment-box"></div></div>
+  <div class="member-card" onclick="showComment(this, 'Mohaned sparks excitement!')">13. Mohaned - 5 BA<div class="comment-box"></div></div>
+  <div class="member-card" onclick="showComment(this, 'Mohamed Lafi shines bright!')">14. Mohamed Lafi - 5 BA<div class="comment-box"></div></div>
+  <div class="member-card" onclick="showComment(this, 'Tamer launches ideas into orbit!')">15. Tamer - 10 BA<div class="comment-box"></div></div>
+</div>
+
+
+
+  <!-- Team Fares -->
+  <div class="team-column team-fares" id="fares">
+    <h3>Team Fares</h3>
+    <div class="member-card" onclick="showComment(this, 'Mazen sparks amazing ideas!')">1. Mazen - 11 BB<div class="comment-box"></div></div>
+    <div class="member-card" onclick="showComment(this, 'Ahmed Banger shines brightly!')">2. Ahmed Banger - 9 BA<div class="comment-box"></div></div>
+    <div class="member-card" onclick="showComment(this, 'Adam explodes with energy!')">3. Adam - 4 A<div class="comment-box"></div></div>
+    <div class="member-card" onclick="showComment(this, 'Laila sparkles like stars!')">4. Laila - 1 A<div class="comment-box"></div></div>
+    <div class="member-card" onclick="showComment(this, 'Mohamed ignites ideas!')">5. Mohamed - 4 A<div class="comment-box"></div></div>
+    <div class="member-card" onclick="showComment(this, 'Aoun’s creativity explodes!')">6. Aoun Fadi - 5 BA<div class="comment-box"></div></div>
+    <div class="member-card" onclick="showComment(this, 'Jalal lights up the team!')">7. Jalal - 5 BA<div class="comment-box"></div></div>
+    <div class="member-card" onclick="showComment(this, 'Karam bursts with fun!')">8. Karam - 5 BA<div class="comment-box"></div></div>
+    <div class="member-card" onclick="showComment(this, 'Yassin dominates the skies!')">9. Yassin Ahmed - 10 BB<div class="comment-box"></div></div>
+    <div class="member-card" onclick="showComment(this, 'Hisham dazzles the sky!')">10. Hisham Yousef - 10 BB<div class="comment-box"></div></div>
+    <div class="member-card" onclick="showComment(this, 'Karam spins through challenges!')">11. Karam - 7 BB<div class="comment-box"></div></div>
+    <div class="member-card" onclick="showComment(this, 'Ahmed Swealm creates magic!')">12. Ahmed Swealm - 5 BA<div class="comment-box"></div></div>
+    <div class="member-card" onclick="showComment(this, 'Abdelaziz sparks ideas!')">13. Abdelaziz Mohamed - 5 BA<div class="comment-box"></div></div>
+    <div class="member-card" onclick="showComment(this, 'Karim lights up the path!')">14. Karim Tannira - 2 A<div class="comment-box"></div></div>
+  </div>
+</div>
+
+<script>
+  function enterTeams() {
+    document.getElementById('welcome').style.opacity = '0';
+    setTimeout(() => {
+      document.getElementById('welcome').style.display = 'none';
+      document.getElementById('leaders').style.opacity = '1';
+      document.getElementById('teams').style.opacity = '1';
+    }, 1000);
+  }
+
+  function scrollToTeam(teamId) {
+    document.getElementById(teamId).scrollIntoView({ behavior: 'smooth' });
+  }
+
+  function showComment(el, message) {
+    let comment = el.querySelector('.comment-box');
+    comment.textContent = message;
+    comment.style.display = 'block';
+    setTimeout(() => { comment.style.display = 'none'; }, 2500);
+  }
+</script>
+</body>
+</html>
